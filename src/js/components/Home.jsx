@@ -1,26 +1,39 @@
-import React from "react";
+import React, {useState} from "react";
+import List from "./List";
+import ToDoItem from "./ToDoItem";
+import Footer from "./Footer";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
 
 //create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
+	const [inputValue, setInputValue] = useState("")
+	const [tasks, setTasks] = useState([]);
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+	const handleAddTask = (e) => {
+		if (e.key === 'Enter' && inputValue.trim() !== "") {
+			setTasks([...tasks, inputValue]);
+			setInputValue("");
+		}
+	};
+
+	const deleteTasks = (indexParaBorrar) => {
+		setTasks(tasks.filter((_, index) => index !== indexParaBorrar));
+	}
+	
+	return (
+		<div className="container">
+			<h1>To-do List:</h1>
+			<div className="todo-box">
+					<input 
+						type="text"
+						value={inputValue}
+						onChange={(e) => setInputValue(e.target.value)}
+						onKeyDown={handleAddTask}
+						placeholder="What needs to be done?"
+					/>
+					<List tasks = {tasks} deleteTasks = {deleteTasks}/>
+					<Footer count={tasks.length}/>
+			</div>
 		</div>
 	);
 };

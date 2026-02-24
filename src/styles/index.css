@@ -1,11 +1,70 @@
-/* 
+body {
+    background-color: beige;
+    font-family: 'Times New Roman', Times, serif;
+}
 
-    You can write your own styles here...
-    
-    
-    ...Or you can use the import command to include 
-    other sylesheets into your bunde as well, e.j:
-    
-    import 'relative/path/to/stylesheet.scss';
+.container {
+    max-width: 500px;
+    margin: 100px auto;
+    text-align: center;
+}
 
-*/
+h1 {
+    font-size: 80px;
+    font-weight: 200;
+    color: black;
+    
+}
+
+.todo-box {
+    background-color: white;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+input {
+    width: 100%;
+    padding: 16px 16px 16px 60px;
+    border: none;
+    font-size: 24px;
+    outline: none;
+}
+
+.task-item {
+    position: relative;
+    font-size: 24px;
+    border-bottom: 1px solid #ededed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    text-align: left;
+}
+
+.delete-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    color: black;
+
+}
+
+.task-item:hover .delete-button {
+    opacity: 1 !important;
+}
+
+.footer {
+    color: black;
+    padding: 10px 15px;
+    text-align: center;
+    font-size: 14px;
+}
